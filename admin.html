@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>管理后台 · CET Word Lab</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="/admin.html">
+        <span class="brand-mark">W</span>
+        <span><b>CET WORD LAB</b><small>ADMIN CONSOLE</small></span>
+      </a>
+      <div class="admin-label">管理</div>
+      <nav class="admin-nav">
+        <button class="admin-nav-item is-active" data-admin-view="overview">总览</button>
+        <button class="admin-nav-item" data-admin-view="users">用户管理</button>
+        <button class="admin-nav-item" data-admin-view="events">答题记录</button>
+      </nav>
+      <div class="admin-account">
+        <span class="admin-avatar" id="admin-avatar">A</span>
+        <div><b id="admin-name">系统管理员</b><small>管理员账号</small></div>
+      </div>
+      <button class="admin-logout" id="admin-change-password">修改密码</button>
+      <button class="admin-logout" id="admin-logout">退出登录</button>
+      <div class="admin-foot">LOCAL CONSOLE · v2.0</div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div>
+          <span class="admin-eyebrow" id="page-eyebrow">DASHBOARD</span>
+          <h1 id="page-title">运营总览</h1>
+        </div>
+        <div class="admin-top-actions">
+          <span class="live-pill"><i></i>本地服务器</span>
+          <button class="admin-outline" id="export-users">导出用户 CSV</button>
+        </div>
+      </header>
+
+      <section class="admin-view" id="admin-view-overview">
+        <div class="stat-grid">
+          <article class="stat-card"><span>注册用户</span><b id="stat-users">0</b><small>不含管理员账号</small></article>
+          <article class="stat-card"><span>今日活跃</span><b id="stat-active">0</b><small>今天有答题记录</small></article>
+          <article class="stat-card"><span>累计积分</span><b id="stat-points">0</b><small>所有用户对战积分</small></article>
+          <article class="stat-card"><span>答题总量</span><b id="stat-events">0</b><small>测验 / 对战 / 套卷 / 语法</small></article>
+          <article class="stat-card"><span>平均正确率</span><b id="stat-accuracy">0%</b><small>基于全部答题记录</small></article>
+        </div>
+
+        <div class="overview-grid">
+          <section class="admin-card">
+            <div class="card-header"><div><span class="admin-eyebrow">TOP PLAYERS</span><h2>积分榜</h2></div><button class="text-link" data-goto="users">全部用户 →</button></div>
+            <div class="mini-table" id="top-users"></div>
+          </section>
+          <section class="admin-card">
+            <div class="card-header"><div><span class="admin-eyebrow">RECENT ANSWERS</span><h2>最新答题</h2></div><button class="text-link" data-goto="events">全部记录 →</button></div>
+            <div class="mini-table" id="recent-events"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="admin-view is-hidden" id="admin-view-users">
+        <div class="toolbar">
+          <label class="admin-search"><input id="user-search" type="search" placeholder="搜索用户名或昵称…" autocomplete="off"></label>
+          <span class="toolbar-count" id="user-count">0 位用户</span>
+        </div>
+        <div class="admin-card table-card">
+          <table class="admin-table">
+            <thead><tr><th>用户</th><th>段位 / 积分</th><th>答题</th><th>正确率</th><th>最后活跃</th><th>密码</th><th></th></tr></thead>
+            <tbody id="user-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="admin-view is-hidden" id="admin-view-events">
+        <div class="toolbar"><span class="toolbar-count">最近 120 条答题数据 · 可按用户查看详情</span></div>
+        <div class="admin-card table-card">
+          <table class="admin-table">
+            <thead><tr><th>时间</th><th>用户</th><th>类型</th><th>题目</th><th>用户选择</th><th>正确答案</th><th>结果</th></tr></thead>
+            <tbody id="event-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drawer-layer is-hidden" id="drawer-layer">
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="user-drawer" id="user-drawer"></aside>
+  </div>
+
+  <div class="modal-layer is-hidden" id="password-modal">
+    <div class="modal-backdrop" data-close-password></div>
+    <div class="password-card">
+      <span class="admin-eyebrow">PASSWORD RESET</span>
+      <h2>临时密码已生成</h2>
+      <p id="password-note">请把这串一次性密码发给用户，并提醒登录后立即修改。</p>
+      <code id="temp-password">—</code>
+      <div class="password-actions">
+        <button class="admin-primary" id="copy-password">复制密码</button>
+        <button class="admin-outline" data-close-password>关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-layer is-hidden" id="admin-password-modal">
+    <div class="modal-backdrop" data-close-admin-password></div>
+    <div class="password-card">
+      <span class="admin-eyebrow">ADMIN SECURITY</span>
+      <h2>修改管理员密码</h2>
+      <form id="admin-password-form" class="admin-password-form">
+        <label>当前密码<input id="admin-current-password" type="password" autocomplete="current-password" required></label>
+        <label>新密码<input id="admin-new-password" type="password" autocomplete="new-password" placeholder="至少 8 位" required></label>
+        <label>确认新密码<input id="admin-confirm-password" type="password" autocomplete="new-password" required></label>
+        <p class="admin-password-error" id="admin-password-error"></p>
+        <div class="password-actions"><button class="admin-primary" type="submit">保存</button><button class="admin-outline" type="button" data-close-admin-password>取消</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

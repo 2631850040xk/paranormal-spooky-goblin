@@ -1,0 +1,76 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · CET Word Lab</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="auth-bg" aria-hidden="true"><img id="login-bg" src="bigben.jpg" alt="伦敦大本钟实景照片"></div>
+  <main class="auth-shell">
+    <section class="auth-visual">
+      <a class="auth-brand" href="/login.html">
+        <span class="brand-mark">W</span>
+        <span><b>CET WORD LAB</b><small>四六级词汇实验室</small></span>
+      </a>
+      <div class="visual-copy">
+        <span class="eyebrow">LONDON STUDY CLUB</span>
+        <h1>词海沉潜，<br><em>笔锋</em>终抵<br>理想分岸</h1>
+        <p>背词、语法、真题、1v1 对战。登录后，你的学习记录会同步到账号。</p>
+        <div class="visual-stats">
+          <div><b>120</b><span>核心词</span></div>
+          <div><b>7</b><span>段位</span></div>
+          <div><b>10</b><span>套真题</span></div>
+        </div>
+      </div>
+      <p class="visual-foot" id="login-photo-label">背景 1/3 · 大本钟 · Pho Tomass / Pexels</p>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist">
+          <button class="auth-tab is-active" data-auth-tab="login">登录</button>
+          <button class="auth-tab" data-auth-tab="register">注册</button>
+        </div>
+
+        <div class="auth-heading">
+          <span class="eyebrow" id="auth-eyebrow">WELCOME BACK</span>
+          <h2 id="auth-title">继续今天的学习</h2>
+          <p id="auth-subtitle">账号数据保存在本机服务器，登录后继续积累积分。</p>
+        </div>
+
+        <form class="auth-form" id="auth-form" autocomplete="on">
+          <label class="field">
+            <span>用户名</span>
+            <input id="auth-username" name="username" autocomplete="username" placeholder="3–24 位字母或数字" maxlength="24" required>
+          </label>
+          <label class="field register-only is-hidden" id="display-field">
+            <span>昵称</span>
+            <input id="auth-display" name="display_name" autocomplete="nickname" placeholder="展示在排行榜上的名字">
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <div class="password-wrap">
+              <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="至少 8 位" required>
+              <button type="button" class="show-password" id="show-password" aria-label="显示密码">显示</button>
+            </div>
+          </label>
+          <label class="field register-only is-hidden" id="confirm-field">
+            <span>确认密码</span>
+            <input id="auth-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="再次输入密码">
+          </label>
+          <p class="auth-error" id="auth-error" role="alert"></p>
+          <button class="auth-submit" id="auth-submit" type="submit">登录 <span>→</span></button>
+        </form>
+
+        <p class="auth-note" id="auth-note">还没有账号？<button type="button" data-switch-auth="register">创建一个</button></p>
+        <p class="auth-security">密码使用不可逆哈希保存，管理员也无法查看明文；忘记密码可由管理员重置。</p>
+        <p class="auth-admin-hint">管理员请使用管理员账号登录，系统会自动进入管理后台。</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

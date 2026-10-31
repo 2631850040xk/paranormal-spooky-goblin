@@ -1,0 +1,418 @@
+﻿<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CET Word Lab - 四六级核心词汇卡片、测验与词库">
+  <title>CET Word Lab · 四六级词汇实验室</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="features.css">
+</head>
+<body class="is-auth-pending">
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.6 0-3-1.8-5.5-4.5-8.4-.4 3-2 4.2-3.2 4.7.4-4.4-2-6.5-3.3-7.7.2 3.5-3 6.3-3 11.3C5 19.2 8 22 12 22Z"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="m4 4 6 6-2 2-6-6V4h2ZM20 4l-6 6 2 2 6-6V4h-2ZM4 20l6-6 2 2-6 6H4v-2ZM20 20l-6-6 2-2 6 6V20h-2Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v4a4 4 0 0 1-8 0V4Z"/><path d="M8 5H4v2a4 4 0 0 0 4 4M16 5h4v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/></symbol>
+    <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-1v14c3-1 6-1 8 1 2-2 5-2 8-1V5c-3-1-6-1-8 1Z"/><path d="M12 6v14"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 16 .8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="m4 8 4 4 4-7 4 7 4-4-2 11H6L4 8Z"/><path d="M6 19h12"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5a3 3 0 0 1 0 6M17 14a6 6 0 0 1 4 6"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="CET Word Lab">
+        <span class="brand-mark">W</span>
+        <span class="brand-copy"><b>CET WORD LAB</b><small>四六级词汇实验室</small></span>
+      </a>
+
+      <div class="level-box">
+        <span class="eyebrow">当前词库</span>
+        <div class="level-switch" role="tablist" aria-label="选择考试级别">
+          <button class="level-btn is-active" data-level="cet4" role="tab">CET-4 <small>四级</small></button>
+          <button class="level-btn" data-level="cet6" role="tab">CET-6 <small>六级</small></button>
+        </div>
+      </div>
+
+      <div class="rank-summary">
+        <div class="rank-badge" id="rank-badge">青铜</div>
+        <div class="rank-copy">
+          <span>当前积分</span>
+          <b><i id="rank-points">0</i> <small>分</small></b>
+          <em id="rank-next">距白银 200 分</em>
+        </div>
+        <div class="rank-track"><span id="rank-bar"></span></div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <span class="nav-label">学习</span>
+        <button class="nav-item is-active" data-view="study"><svg><use href="#i-cards"/></svg><span>今日卡片</span></button>
+        <button class="nav-item" data-view="quiz"><svg><use href="#i-target"/></svg><span>词汇测验</span></button>
+        <button class="nav-item" data-view="library"><svg><use href="#i-list"/></svg><span>我的词库</span></button>
+        <button class="nav-item" data-view="mistakes"><svg><use href="#i-book"/></svg><span>错题本</span><span class="nav-badge" id="mistake-count">0</span></button>
+        <span class="nav-label">挑战</span>
+        <button class="nav-item" data-view="battle"><svg><use href="#i-swords"/></svg><span>双人对战</span></button>
+        <button class="nav-item" data-view="leaderboard"><svg><use href="#i-trophy"/></svg><span>段位排行榜</span></button>
+        <span class="nav-label">进阶</span>
+        <button class="nav-item" data-view="grammar"><svg><use href="#i-book-open"/></svg><span>语法课堂</span></button>
+        <button class="nav-item" data-view="papers"><svg><use href="#i-file"/></svg><span>历年真题</span></button>
+        <button class="nav-item" data-view="ai"><svg><use href="#i-spark"/></svg><span>AI 讲解</span></button>
+      </nav>
+
+      <div class="side-card">
+        <div class="side-card-head"><span>今日进度</span><b id="side-goal-text">0 / 20</b></div>
+        <div class="mini-bar"><span id="side-goal-bar"></span></div>
+        <p id="side-goal-note">每天 20 个，积少成多。</p>
+      </div>
+
+      <div class="user-chip">
+        <span class="user-avatar" id="user-avatar" title="更换头像">C</span>
+        <span class="user-copy"><b id="user-name">CET Learner</b><small>已登录 · 数据同步中</small></span>
+        <button class="logout-btn" id="logout-btn">退出</button>
+      </div>
+      <p class="photo-credit"><span id="photo-label">背景 · 大本钟 · Pho Tomass / Pexels</span></p>
+      <div class="sidebar-bottom">
+        <button class="ghost-btn theme-btn" id="theme-toggle"><svg><use href="#i-moon"/></svg><span>夜间模式</span></button>
+        <button class="ghost-btn" id="settings-open"><svg><use href="#i-settings"/></svg><span>学习设置</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menu-toggle" aria-label="打开菜单"><svg><use href="#i-menu"/></svg></button>
+        <div class="topbar-title">
+          <span class="eyebrow">YOUR DAILY WORD LAB</span>
+          <h1>今天，背几个？</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="points-pill" title="对战获得的积分"><svg><use href="#i-crown"/></svg><b id="top-points">0</b><span id="top-tier">青铜</span></div>
+          <div class="streak-pill" title="连续完成每日目标">
+            <svg><use href="#i-flame"/></svg>
+            <b id="streak-count">0</b><span>天连胜</span>
+          </div>
+          <button class="icon-btn" id="top-settings" aria-label="学习设置"><svg><use href="#i-settings"/></svg></button>
+        </div>
+      </header>
+
+      <section class="view" id="view-study">
+        <div class="study-layout">
+          <div class="study-main">
+            <div class="section-head">
+              <div>
+                <span class="eyebrow" id="study-kicker">CET-4 · 四级核心</span>
+                <h2 class="section-title">核心词卡片</h2>
+              </div>
+              <div class="study-tools">
+                <span class="counter" id="card-counter">01 / 60</span>
+                <button class="soft-btn" id="review-quick"><svg><use href="#i-target"/></svg>25 题检验</button>
+                <button class="soft-btn" id="shuffle-btn"><svg><use href="#i-shuffle"/></svg>换一批</button>
+              </div>
+            </div>
+
+            <div class="word-level-tabs" id="study-level-tabs" role="group" aria-label="选择词汇级别">
+              <button data-word-level="cet4">CET-4 · 四级词汇</button>
+              <button data-word-level="cet6">CET-6 · 六级词汇</button>
+            </div>
+
+            <div class="progress-track" aria-hidden="true"><span id="card-progress"></span></div>
+
+            <article class="word-card" id="word-card" tabindex="0" aria-label="单词卡片">
+              <div class="card-topline">
+                <span class="status-chip" id="card-status">未学习</span>
+                <button class="favorite-btn" id="card-fav" aria-label="收藏这个单词"><svg><use href="#i-star"/></svg></button>
+              </div>
+              <div class="word-center">
+                <h2 class="word-title" id="word-title">abandon</h2>
+                <div class="word-meta">
+                  <span id="word-phonetic">/əˈbændən/</span>
+                  <button class="speak-btn" id="speak-btn" aria-label="朗读单词"><svg><use href="#i-volume"/></svg></button>
+                  <span class="pos-pill" id="word-pos">v.</span>
+                </div>
+                <p class="card-hint">点击卡片或按空格查看释义</p>
+              </div>
+              <div class="reveal-panel" id="reveal-panel">
+                <span class="reveal-label">点击卡片 / 空格查看释义</span>
+                <div class="meaning" id="word-meaning"></div>
+                <div class="example" id="word-example"></div>
+              </div>
+              <button class="reveal-hit" id="reveal-btn" aria-label="显示释义"></button>
+            </article>
+
+            <div class="answer-row" id="answer-row">
+              <button class="answer-btn unknown" id="unknown-btn"><span class="answer-icon"><svg><use href="#i-x"/></svg></span><span><b>还不认识</b><small>再来一次</small></span></button>
+              <button class="answer-btn know" id="known-btn"><span class="answer-icon"><svg><use href="#i-check"/></svg></span><span><b>认识了</b><small>标记掌握</small></span></button>
+            </div>
+
+            <div class="card-nav">
+              <button class="soft-btn" id="prev-btn"><svg><use href="#i-chevron-left"/></svg>上一个</button>
+              <span class="hint" id="keyboard-hint">空格翻面 · ← 不认识 · → 认识</span>
+              <button class="soft-btn" id="next-btn">下一个<svg><use href="#i-chevron-right"/></svg></button>
+            </div>
+          </div>
+
+          <aside class="rail">
+            <div class="goal-card">
+              <div class="goal-ring" id="goal-ring"><div><b id="goal-count">0</b><span>/<i id="goal-target">20</i></span><small>今日</small></div></div>
+              <h3>今日目标</h3>
+              <p id="goal-message">先背 1 个，进入状态。</p>
+              <button class="text-btn" id="edit-goal">调整目标 <svg><use href="#i-arrow-right"/></svg></button>
+            </div>
+
+            <div class="rail-card">
+              <div class="rail-head"><h3>学习分布</h3><span id="rail-total">60 词</span></div>
+              <div class="stat-line"><span><i class="dot mastered"></i>已掌握</span><b id="stat-mastered">0</b></div>
+              <div class="stat-line"><span><i class="dot learning"></i>学习中</span><b id="stat-learning">0</b></div>
+              <div class="stat-line"><span><i class="dot new"></i>未学习</span><b id="stat-new">0</b></div>
+              <div class="stat-line"><span><i class="dot fav"></i>已收藏</span><b id="stat-fav">0</b></div>
+            </div>
+
+            <div class="rail-card quote-card">
+              <span class="quote-mark">“</span>
+              <p id="quote-text">The limits of my language mean the limits of my world.</p>
+              <small>— Ludwig Wittgenstein</small>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view is-hidden" id="view-quiz">
+        <div class="section-head">
+          <div><span class="eyebrow">QUICK CHECK</span><h2 class="section-title">词汇测验</h2></div>
+          <span class="counter" id="quiz-counter">10 题</span>
+        </div>
+        <div class="word-level-tabs" id="quiz-level-tabs" role="group" aria-label="选择词汇级别">
+          <button data-word-level="cet4">CET-4 · 四级词汇</button>
+          <button data-word-level="cet6">CET-6 · 六级词汇</button>
+        </div>
+        <div class="quiz-shell" id="quiz-shell"></div>
+      </section>
+
+      <section class="view is-hidden" id="view-library">
+        <div class="section-head library-heading">
+          <div><span class="eyebrow">WORD ARCHIVE</span><h2 class="section-title">我的词库</h2></div>
+          <div class="library-tools">
+            <label class="search-box"><svg><use href="#i-search"/></svg><input id="search-input" type="search" placeholder="搜索单词或释义…" autocomplete="off"></label>
+          </div>
+        </div>
+        <div class="word-level-tabs" id="library-level-tabs" role="group" aria-label="选择词汇级别">
+          <button data-word-level="cet4">CET-4 · 四级词汇</button>
+          <button data-word-level="cet6">CET-6 · 六级词汇</button>
+        </div>
+        <div class="filter-row" id="filter-row">
+          <button class="filter-chip is-active" data-filter="all">全部</button>
+          <button class="filter-chip" data-filter="new">未学习</button>
+          <button class="filter-chip" data-filter="learning">学习中</button>
+          <button class="filter-chip" data-filter="mastered">已掌握</button>
+          <button class="filter-chip" data-filter="fav">收藏</button>
+          <span class="filter-count" id="filter-count"></span>
+        </div>
+        <div class="word-list" id="word-list"></div>
+        <div class="pagination" id="pagination"></div>
+      </section>
+      <section class="view is-hidden" id="view-mistakes">
+        <div class="section-head">
+          <div><span class="eyebrow">ERROR NOTEBOOK</span><h2 class="section-title">错题本</h2></div>
+          <button class="soft-btn danger" id="clear-mistakes">清空错题</button>
+        </div>
+        <p class="mistake-intro">词汇测验、25 题学完检验、词汇对战和语法对战里的错题会自动收进这里，按单词聚合，方便反复复习。</p>
+        <div class="mistake-toolbar">
+          <div class="mistake-filters" id="mistake-filters">
+            <button class="is-active" data-mistake-filter="all">全部</button>
+            <button data-mistake-filter="word">单词</button>
+            <button data-mistake-filter="grammar">语法</button>
+          </div>
+          <span class="counter" id="mistake-summary">0 道错题</span>
+        </div>
+        <div class="mistake-list" id="mistake-list"></div>
+      </section>
+
+      <section class="view is-hidden" id="view-battle">
+        <div class="section-head">
+          <div><span class="eyebrow">1 VS 1 ARENA</span><h2 class="section-title">双人对战</h2></div>
+          <span class="counter" id="battle-record">0 胜 / 0 场</span>
+        </div>
+        <div id="battle-shell"></div>
+      </section>
+
+      <section class="view is-hidden" id="view-leaderboard">
+        <div class="section-head">
+          <div><span class="eyebrow">TIER LADDER</span><h2 class="section-title">段位排行榜</h2></div>
+          <span class="counter" id="leaderboard-caption">每个段位独立排名</span>
+        </div>
+        <div class="tier-tabs" id="leaderboard-tabs"></div>
+        <div class="leaderboard-layout">
+          <div class="leaderboard-card" id="leaderboard-list"></div>
+          <aside class="leaderboard-side" id="leaderboard-me"></aside>
+        </div>
+      </section>
+
+      <section class="view is-hidden" id="view-grammar">
+        <div class="section-head">
+          <div><span class="eyebrow">GRAMMAR STUDIO</span><h2 class="section-title">语法课堂</h2></div>
+          <span class="counter" id="grammar-progress-text">0 / 8 课已练习</span>
+        </div>
+        <div class="grammar-layout">
+          <aside class="grammar-topics" id="grammar-topics"></aside>
+          <div class="grammar-detail" id="grammar-detail"></div>
+        </div>
+      </section>
+
+      <section class="view is-hidden" id="view-papers">
+        <div class="section-head">
+          <div><span class="eyebrow">PAST PAPER LAB</span><h2 class="section-title">历年真题</h2></div>
+          <span class="counter" id="paper-counter">CET-4 四级 · 5 套 · 2021–2025</span>
+        </div>
+        <div class="paper-level-tabs" id="paper-level-tabs" role="group" aria-label="选择四级或六级真题">
+          <button data-paper-level="cet4"><b>CET-4</b><span>四级真题卷</span></button>
+          <button data-paper-level="cet6"><b>CET-6</b><span>六级真题卷</span></button>
+        </div>
+        <div class="paper-note">
+          <b>真题风格套卷</b>：按历年四六级题型原创编写，用于计时练习与估分，不是官方原卷。每套满分按 710 分制折算。
+        </div>
+        <div class="paper-grid" id="paper-grid"></div>
+        <div id="paper-shell"></div>
+      </section>
+
+      <section class="view is-hidden" id="view-ai">
+        <div class="section-head">
+          <div><span class="eyebrow">AI STUDY BUDDY</span><h2 class="section-title">AI 讲解</h2></div>
+          <span class="counter">基于本站词库与语法知识</span>
+        </div>
+        <div class="ai-layout">
+          <div class="ai-chat">
+            <div class="ai-chat-head">
+              <span class="ai-avatar">AI</span>
+              <div><b>CET 助教</b><small>把不懂的单词、语法或错题告诉我</small></div>
+              <span class="online-dot">在线</span>
+            </div>
+            <div class="ai-messages" id="ai-messages"></div>
+            <div class="ai-suggestions" id="ai-suggestions">
+              <button data-ai-prompt="解释一下当前单词">解释当前单词</button>
+              <button data-ai-prompt="给我一个 7 天备考计划">7 天备考计划</button>
+              <button data-ai-prompt="四级和六级有什么区别">四六级区别</button>
+              <button data-ai-prompt="语法怎么学">语法怎么学</button>
+            </div>
+            <form class="ai-form" id="ai-form">
+              <input id="ai-input" type="text" placeholder="输入单词或问题，例如：解释 abandon / 从句怎么学" autocomplete="off">
+              <button class="primary-btn" type="submit">发送 <svg><use href="#i-arrow-right"/></svg></button>
+            </form>
+          </div>
+          <aside class="ai-side">
+            <div class="rail-card">
+              <div class="rail-head"><h3>AI 能做什么</h3></div>
+              <ul class="ai-list">
+                <li>查词义、音标和例句</li>
+                <li>讲语法点和易错点</li>
+                <li>分析测验/对战错题</li>
+                <li>制定每日学习计划</li>
+              </ul>
+            </div>
+            <div class="rail-card quote-card">
+              <span class="quote-mark">“</span>
+              <p>Learning is not a spectator sport.</p>
+              <small>— D. Blocher</small>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-layer is-hidden" id="word-modal" role="dialog" aria-modal="true" aria-labelledby="modal-word">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card word-modal-card">
+      <button class="modal-close" data-close-modal aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+      <span class="eyebrow" id="modal-level">CET-4</span>
+      <h2 id="modal-word">abandon</h2>
+      <div class="modal-word-meta"><span id="modal-phonetic"></span><button class="speak-btn" id="modal-speak"><svg><use href="#i-volume"/></svg></button><span class="pos-pill" id="modal-pos"></span></div>
+      <p class="modal-meaning" id="modal-meaning"></p>
+      <p class="modal-example" id="modal-example"></p>
+      <div class="modal-actions">
+        <button class="soft-btn" id="modal-fav"><svg><use href="#i-star"/></svg><span>收藏</span></button>
+        <button class="answer-btn unknown compact" id="modal-unknown"><span>还不认识</span></button>
+        <button class="answer-btn know compact" id="modal-known"><span>标记掌握</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-layer is-hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card settings-card">
+      <button class="modal-close" data-close-modal aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+      <span class="eyebrow">SETTINGS</span>
+      <h2 id="settings-title">学习设置</h2>
+      <div class="setting-row">
+        <div><b>每日目标</b><small>达到目标会累计连胜</small></div>
+        <div class="goal-options" id="goal-options">
+          <button data-goal="10">10</button><button data-goal="20" class="is-active">20</button><button data-goal="30">30</button><button data-goal="50">50</button>
+        </div>
+      </div>
+      <div class="setting-row">
+        <div><b>个人头像</b><small>从你的相册选择图片，支持 JPG / PNG / WEBP</small></div>
+        <div class="avatar-setting">
+          <span class="avatar-preview" id="settings-avatar">C</span>
+          <button class="soft-btn" id="avatar-pick">从相册选择</button>
+        </div>
+      </div>
+      <input type="file" id="avatar-input" accept="image/*" hidden>
+      <div class="setting-row">
+        <div><b>账号安全</b><small>修改登录密码；密码使用不可逆哈希保存</small></div>
+        <button class="soft-btn" id="change-password-open">修改密码</button>
+      </div>
+      <div class="setting-row">
+        <div><b>数据管理</b><small>进度保存在本机浏览器，并同步到服务器账号</small></div>
+        <div class="setting-actions">
+          <button class="soft-btn" id="export-btn">导出进度</button>
+          <button class="soft-btn danger" id="reset-btn">重置进度</button>
+        </div>
+      </div>
+      <p class="settings-note">内置 {count} 个四六级核心词。想加入自己的单词，可以在 <code>data.js</code> 的列表里继续添加。</p>
+    </div>
+  </div>
+
+  <div class="modal-layer is-hidden" id="password-change-modal" role="dialog" aria-modal="true" aria-labelledby="password-change-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card password-change-card">
+      <button class="modal-close" data-close-modal aria-label="关闭"><svg><use href="#i-x"/></svg></button>
+      <span class="eyebrow">ACCOUNT SECURITY</span>
+      <h2 id="password-change-title">修改密码</h2>
+      <form id="password-change-form" class="password-change-form">
+        <label>当前密码<input id="current-password" type="password" autocomplete="current-password" required></label>
+        <label>新密码<input id="new-password" type="password" autocomplete="new-password" placeholder="至少 8 位" required></label>
+        <label>确认新密码<input id="confirm-new-password" type="password" autocomplete="new-password" required></label>
+        <p class="auth-error" id="password-change-error"></p>
+        <button class="primary-btn" type="submit">保存新密码 <svg><use href="#i-check"/></svg></button>
+      </form>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="data.js"></script>
+  <script src="grammar.js"></script>
+  <script src="papers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
